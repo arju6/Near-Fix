@@ -1,0 +1,1 @@
+{"name":"near-fix","type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@react-oauth/google":"^0.13.5","axios":"^1.21.0","bootstrap":"^5.3.3","react":"^18.3.1","react-dom":"^18.3.1","react-router-dom":"^6.30.6","vite":"^6.0.5"}}
