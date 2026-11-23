@@ -18,12 +18,13 @@ export default function HomePage({ data = [], P, Q, services = [] }) {
   ).length;
   const completedRequests = data.filter((x) => x.status === "Completed").length;
   const serviceOrder = new Map(DEFAULT_SERVICES.map((name, index) => [name, index]));
-  const displayServices = services.length
+  const sortedServices = services.length
     ? [...services].sort((a, b) =>
         (serviceOrder.get(a) ?? DEFAULT_SERVICES.length) -
         (serviceOrder.get(b) ?? DEFAULT_SERVICES.length),
       )
     : DEFAULT_SERVICES;
+  const displayServices = sortedServices.filter((service) => service !== "Home Massage & Spa");
 
   return (
     <>
@@ -45,7 +46,10 @@ export default function HomePage({ data = [], P, Q, services = [] }) {
           </div>
         </div>
         <div className="uc-photo-grid">
-          <img src="/categories/near-fix-services-collage.png" alt="NEAR-Fix professionals providing spa, massage, kitchen repair, and AC cleaning services" />
+          <div className="uc-photo"><img src="/categories/electrician.jpg" alt="Electrician repairing an electrical panel" /></div>
+          <div className="uc-photo"><img src="/categories/plumber.jpg" alt="Plumbing faucet and shower fixture" /></div>
+          <div className="uc-photo"><img src="/categories/appliance.jpg" alt="Technician working on an appliance" /></div>
+          <div className="uc-photo"><img src="/categories/vehicle.jpg" alt="Mechanic repairing a vehicle engine" /></div>
         </div>
       </section>
 
